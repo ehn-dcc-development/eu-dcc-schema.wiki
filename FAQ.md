@@ -14,7 +14,7 @@ As per the [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=
 [[/images/dgc_qr_generate.png|QR Generation]]
 
 ### Verification of QR
-[[/images/dgc_qr_verify.png.png|QR Verification]]
+[[/images/dgc_qr_verify.png|QR Verification]]
 
 In both these cases there is a stage of processing in software in which business rules are applied.  Examples of actions you that may be present in business rules:
 

@@ -11,10 +11,10 @@ As per the [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=
 ## What do the typical processing stages look like for:
 
 ### Issuance of QR
-![QR Generation](/images/dgc_qr_generate.png)
+[[/images/dgc_qr_generate.png|QR Generation]]
 
 ### Verification of QR
-![QR Verification](/images/dgc_qr_verify.png)
+[[/images/dgc_qr_verify.png.png|QR Verification]]
 
 In both these cases there is a stage of processing in software in which business rules are applied.  Examples of actions you that may be present in business rules:
 

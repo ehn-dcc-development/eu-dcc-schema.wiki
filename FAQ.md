@@ -66,3 +66,42 @@ The DGC schema presented here allows for multiple of all entries (in essence: ar
 The proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) specifies in the  Annex which fields shall be present for a given instance of a particular [certificate type](#cert_types). It must  therefore be possible to create a QR payload (the DGC schema) with this information foR
 
 The current schema allows us to conform to EU regulation, so that's the main criteria. It also allows for extension if / when needed (the Open-Closed Principle of "open for extension, closed for modification") - the 'O' in  [SOLID](https://en.wikipedia.org/wiki/SOLID). The absolute final say on what is valid for (i) the EU and (ii) a  given member state can be applied in the business rules part of the processing.
+
+### The checksum used is Luhn-Mod-N. What is the codeset and are there examples?
+
+For ease of reference, the following is taken directly from Annex 2 in the 
+[eHealthNetwork Vaccination Interop Guidelines]
+(https://ec.europa.eu/health/sites/health/files/ehealth/docs/vaccination-proof_interoperability-guidelines_en.pdf)
+
+
+1. Charset: Only uppercase US-ASCII alpha numerical characters (‘A’ to ‘Z’, ‘0’ to ’9’)
+are allowed; with additional special characters for separation from [RFC3986](https://tools.ietf.org/html/rfc3986)
+, namely
+{'/','#',':'};
+1. Maximum length: designers should try to aim for a length of 27-30 characters
+1. Version prefix: This refers to the version of the UVCI schema. The version prefix is ‘01’ for this version of the document. The version prefix is composed of two digits.
+1. Country prefix: The country code is specified by ISO 3166-1. Longer codes (e.g. 3 characters and up (e.g ‘UNHCR’) are reserved for future use
+1. Code suffix / Checksum:
+   1. Member States should use a checksum when it is likely that transmission,
+(human) transcription or other corruptions may occur (i.e. when used in print).
+   1. The checksum must not be relied upon for validating the certificate and is not technically part of the identifier but is used to verify the integrity of the code. This checksum should be the ISO-7812-1 (LUHN-10)7 summary of the entire UVCI in digital/wire transport format.  The checksum is separated from the rest of the UVCI by a '#' character.
+
+#### <a id="lmn-char-set"></a>Luhn-Mod-N charset
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/:"
+
+#### Absolute Maximum Length
+Note that for consistency with the rest of the DGC JSON Schema the absolute maximum field length will be set to 50.
+
+#### Example
+
+"01 LUX/18737512422923" using the [charset above](#lmn_char_set), the checksum charset index is 12 and thus the corresponding checksum character is 'M'.
+
+
+#### Presentation in print
+The checksum is mandatory in print. When presented in print the - the full, recommended presentations is that of
+	Version <space> Country [ / element ]+ # checksum character
+E.g:
+	01 LUX/18737512422923 # M
+Which can be abbreviated, if the context is sufficiently clear to
+	18738912478923  M
+Implementers are encouraged to add a space every 3 and 4 char (alternating).

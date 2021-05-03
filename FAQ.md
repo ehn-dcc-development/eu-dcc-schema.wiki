@@ -16,7 +16,7 @@ As per the [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=
 ### Verification of QR
 [[/images/dgc_qr_verify.png|QR Verification]]
 
-In both these cases there is a stage of processing in software in which business rules are applied.  Examples of actions you that may be present in business rules:
+In both these cases there is a stage of processing in software in which business rules are applied.  Examples of actions that may be present in business rules:
 
 #### Issuance
 

@@ -72,7 +72,7 @@ The proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?ur
 
 The current schema allows us to conform to EU regulation, which is the main criteria. It also allows for extension if / when needed (the Open-Closed Principle of "open for extension, closed for modification") - the 'O' in  [SOLID](https://en.wikipedia.org/wiki/SOLID). The absolute final say on what is valid for (i) the EU and (ii) a given member state can be applied in the business rules part of the processing.
 
-### The checksum used is Luhn-Mod-N. What is the codeset and are there examples?
+## The UVCI checksum used is Luhn-Mod-N. What is the codeset and are there examples?
 
 For ease of reference, the following is taken directly from Annex 2 in the 
 [eHealthNetwork Vaccination Interop Guidelines](https://ec.europa.eu/health/sites/health/files/ehealth/docs/vaccination-proof_interoperability-guidelines_en.pdf)
@@ -90,19 +90,19 @@ For ease of reference, the following is taken directly from Annex 2 in the
 > verify the integrity of the code. This checksum should be the ISO-7812-1 (LUHN-10)7 summary of the entire UVCI in digital/wire transport 
 > format.  The checksum is separated from the rest of the UVCI by a `#` character.
 
-#### <a id="lmn-char-set"></a>Luhn-Mod-N charset
+### <a id="lmn-char-set"></a>Luhn-Mod-N charset
 
 `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/:`
 
-#### Absolute Maximum Length
+### Absolute Maximum Length
 Note that for consistency with the rest of the DGC JSON Schema the absolute maximum field length will be set to 50.
 
-#### Example
+### Example
 
 `01 LUX/18737512422923` using the [charset above](#lmn_char_set), the checksum charset index is 12 and thus the corresponding checksum character is `M`.
 
 
-#### Presentation in print
+### Presentation in print
 
 The checksum is mandatory in print. When presented in print the - the full, recommended presentations is that of
 
@@ -117,3 +117,11 @@ Which can be abbreviated, if the context is sufficiently clear to
     18738912478923 M
 
 Implementers are encouraged to add a space every 3 and 4 char (alternating).
+
+## Why not use "seconds since epoch" instead of the ISO 8601 format for  date and date-time?
+
+1. Although the [proposed EU legislation]() does **not mandate** the use of ISO8601 for date / date-time, the informative document 
+those regulations reference as supporting material, the [eHealthNetwork Vaccination Interop Guidelines](https://ec.europa.eu/health/sites/health/files/ehealth/docs/vaccination-proof_interoperability-guidelines_en.pdf), in Annex 2 clearly 
+does state that the ISO8601 format shall be used. Thus whilst technically not legally mandated, it is, however, very much the intention that ISO8601 is used. Using "seconds since epoch" violates this recommendation.
+1. Even if it were not the case that ISO8601 was recommended, using "seconds since epoch" is not portable across platforms: in particular Windows and *nix (e.g. Linux, Unix) operating systems have a different epoch start time (see also e.g. [Convert between Windows and Unix epoch](https://www.powershelladmin.com/wiki/Convert_between_Windows_and_Unix_epoch_with_Python_and_Perl) ). Thus using "seconds since epoch" is poor from an interoperability perspective.
+1. The usual motivation for requesting "seconds since epoch" is ostensibly to "save space" (particularly with respect to generating a QR payload with only a limited number of bytes available). On closer inspection, it becomes rather debatable whether "seconds since epoch" offers any space saving. If you consider that the payload will be passed through some form of zlib compression then any repeated (sub-)strings will be compressed into just one string occurence. For example, if the events all happened in the same year and in the same month, then the ISO8601 "YYYY-MM" field will occur once only in the compressed output. You can, of course, make similar arguments for at least parts of the "seconds since epoch" string, but at this point either format becomes very similar in terms of compression. You may save one character here or there - or maybe not, depending on the actual date / date-time involved and how often it repeats (or parts thereof) - by choosing one format over the other. This comes down to potentially one or two bytes (or not) depending on whichever representation you choose. This variance in byte length is insignificant (whichever format you choose) when you consider that the byte length of a person name field can easily vary by an order of magnitude greater than what you may (or may not) have saved in byte length by choosing either ISO8601 or "seconds since epoch". Thus the argument for *potentially* saving space in the QR payload by using "seconds since epoch" as opposed to ISO8601 is negligible (or even zero).

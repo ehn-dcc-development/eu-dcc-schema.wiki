@@ -72,7 +72,7 @@ The proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?ur
 
 The current schema allows us to conform to EU regulation, which is the main criteria. It also allows for extension if / when needed (the Open-Closed Principle of "open for extension, closed for modification") - the 'O' in  [SOLID](https://en.wikipedia.org/wiki/SOLID). The absolute final say on what is valid for (i) the EU and (ii) a given member state can be applied in the business rules part of the processing.
 
-## The UVCI checksum used is Luhn-Mod-N. What is the codeset and are there examples?
+## The UVCI checksum used is Luhn-Mod-N. What is the charset and are there examples?
 
 For ease of reference, the following is taken directly from Annex 2 in the 
 [eHealthNetwork Vaccination Interop Guidelines](https://ec.europa.eu/health/sites/health/files/ehealth/docs/vaccination-proof_interoperability-guidelines_en.pdf)
@@ -92,31 +92,24 @@ For ease of reference, the following is taken directly from Annex 2 in the
 
 ### <a id="lmn-char-set"></a>Luhn-Mod-N charset
 
-`ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/:`
+`ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/:`
 
-### Absolute Maximum Length
-Note that for consistency with the rest of the DGC JSON Schema the absolute maximum field length will be set to 50.
+Note that '#' is removed from the valid charset since it shall occur only as a separator for the Luhn-Mod-N checksum.
+
+### Prefix
+
+The prefix "URN:UVCI:" shall be used for Vaccination, Test and Recovery certificate ids.
+
+This prefix shall be included in the checksum calculation.
 
 ### Example
 
-`01 LUX/18737512422923` using the [charset above](#lmn_char_set), the checksum charset index is 12 and thus the corresponding checksum character is `M`.
+`URN:UVCI:01:NL:187/37512422923` using the [charset above](#lmn_char_set) gives the corresponding checksum character `Z`.
 
+A reference implemenation in Python is available in https://github.com/ehn-digital-green-development/ehn-dgc-schema , in the directory `examples/Luhn-Mod-N`. 
 
-### Presentation in print
+The implementation is based on the original wikipedia article https://en.wikipedia.org/wiki/Luhn_mod_N_algorithm .
 
-The checksum is mandatory in print. When presented in print the - the full, recommended presentations is that of
-
-`Version <space> Country [ / element ]+ # checksum character`
-
-E.g:
-
-    01 LUX/18737512422923 # M
-
-Which can be abbreviated, if the context is sufficiently clear to
-
-    18738912478923 M
-
-Implementers are encouraged to add a space every 3 and 4 char (alternating).
 
 ## Why not use "seconds since epoch" instead of the ISO 8601 format for  date and date-time?
 

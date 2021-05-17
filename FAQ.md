@@ -72,7 +72,9 @@ The proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?ur
 
 The current schema allows us to conform to EU regulation, which is the main criteria. It also allows for extension if / when needed (the Open-Closed Principle of "open for extension, closed for modification") - the 'O' in  [SOLID](https://en.wikipedia.org/wiki/SOLID). The absolute final say on what is valid for (i) the EU and (ii) a given member state can be applied in the business rules part of the processing.
 
-## The UVCI checksum used is Luhn-Mod-N. What is the charset and are there examples?
+## UVCI checksum
+
+The UVCI checksum algorithm used is Luhn-Mod-N.
 
 For ease of reference, the following is taken directly from Annex 2 in the 
 [eHealthNetwork Vaccination Interop Guidelines](https://ec.europa.eu/health/sites/health/files/ehealth/docs/vaccination-proof_interoperability-guidelines_en.pdf)
@@ -105,6 +107,10 @@ This prefix shall be included in the checksum calculation.
 ### Example
 
 `URN:UVCI:01:NL:187/37512422923` using the [charset above](#lmn_char_set) gives the corresponding checksum character `Z`.
+
+Note that as per Annex 2, it is required to separate the Luhn-Mod-N checksum from the data via a '#' separator, thus the final field inclusive of checksum character becomes: `URN:UVCI:01:NL:187/37512422923#Z`
+
+### Reference Implementation
 
 A reference implemenation in Python is available in https://github.com/ehn-digital-green-development/ehn-dgc-schema , in the directory `examples/Luhn-Mod-N`. 
 

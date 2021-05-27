@@ -1,4 +1,4 @@
-#  EU Digital Green Certificate JSON Schema FAQ
+#  EU Digital Covid Certificate JSON Schema FAQ
 
 ## <a id="cert_types"></a>What are the certificate types supported?
 
@@ -21,7 +21,7 @@ In both these cases there is a stage of processing in software in which business
 #### Issuance
 
 - If a required portion of a name is missing from the original data, set it to an empty value (see also: [Mandatory Fields and Missing Data](#mandatory_but_missing))
-- If an [ISO8601](https://www.iso.org/iso-8601-date-and-time-format.html) date-time field is specified as mandatory in the DGC JSON schema but you do not wish to include the time portion as a matter of policy for your Member State, then you can set the hours, minutes and seconds (hh:mm:ss) fields to 00:00:00
+- If an [ISO8601](https://www.iso.org/iso-8601-date-and-time-format.html) date-time field is specified as mandatory in the DCC JSON schema but you do not wish to include the time portion as a matter of policy for your Member State, then you can set the hours, minutes and seconds (hh:mm:ss) fields to 00:00:00
 - In generating the certificate id, the choice of which option to choose from Annex 2 in the [eHealthNetwork Vaccination Interoperability Guidelines](https://ec.europa.eu/health/sites/health/files/ehealth/docs/vaccination-proof_interoperability-guidelines_en.pdf) is delegated to a Member State. The business rules for issuance is an ideal place to create such a certificate id as per Member State policy.
 
 #### Verification
@@ -32,7 +32,7 @@ In both these cases there is a stage of processing in software in which business
 
 ## <a id="mandatory_but_missing"></a>Reconciliation of Mandatory Fields and Missing Data
 
-It can be the case that the data required to populate the DGC JSON schema is simply not present in the  source data when queried. An oft-encountered example of this is with the patient name, where often the Family Name (EU Regulations: "Surname") is present, but the Given Name (EU Regulations: "Forename") is not. In the Annex to the proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) it is stated that "_Surname(s), Forename(s) shall be given, in that order_". In order to make the DGC JSON Schema  as conformant as possible to this legislation, both fields Family Name and Given Name can be marked as `["required"]` in the JSON schema so we need to supply the values. However, our data source only has Family Name and not Given Name.
+It can be the case that the data required to populate the DCC JSON schema is simply not present in the  source data when queried. An oft-encountered example of this is with the patient name, where often the Family Name (EU Regulations: "Surname") is present, but the Given Name (EU Regulations: "Forename") is not. In the Annex to the proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) it is stated that "_Surname(s), Forename(s) shall be given, in that order_". In order to make the DGC JSON Schema  as conformant as possible to this legislation, both fields Family Name and Given Name can be marked as `["required"]` in the JSON schema so we need to supply the values. However, our data source only has Family Name and not Given Name.
 
 One solution is to use the [DICOM](https://www.dicomstandard.org/) approach of
 [Type 2](http://dicom.nema.org/medical/dicom/current/output/html/part05.html#sect_7.4.3) values. In summary, this  allows a value to be specified as mandatory but can be marked as being empty and have no value. The rich [DICOM](https://www.dicomstandard.org/) metadata approach to values is not available to us in JSON (although we could  get very close using XML), but we can approximate the [DICOM](https://www.dicomstandard.org/) approach by setting the mandatory field to an empty value (i.e. empty string for string types, 0 for integer types, 0.0 for floating-point types etc). In this way, we can support both a mandatory value but allow the flexibility of handling the case when the source data simply does not have that mandatory value available for us.
@@ -56,19 +56,19 @@ For _verifying_ the certificate id: the complete certificate id field is simply 
 > (authority) is expected to manage its segment of the namespace well by never
 > recycling or re-issuing identifiers.
 
-## Why does the DGC Schema not conform precisely to the EU legislation in manner "X"?
+## Why does the DCC Schema not conform precisely to the EU legislation in manner "X"?
 
-The DGC Schema supports conformity to the proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) and is intended to be a vehicle for serialization and de-serialization according to several differing Member State requirements.  For example, one Member State wishes to generate one QR code per [certificate type](#cert_types) and another may wish to generate a QR code combining two or three types of certificate. Both of these scenarios are supported by the DGC Schema. The business rules for that Member State, however, determine precisely which data the DGC schema will be populated with at the time of generation.
+The DCC Schema supports conformity to the proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) and is intended to be a vehicle for serialization and de-serialization according to several differing Member State requirements.  For example, one Member State wishes to generate one QR code per [certificate type](#cert_types) and another may wish to generate a QR code combining two or three types of certificate. Both of these scenarios are supported by the DCC Schema. The business rules for that Member State, however, determine precisely which data the DCC schema will be populated with at the time of generation.
 
 ## Why are the certificate type entries specified as an array?
 
-The DGC schema presented here allows for multiple of all entries (in essence: array of <type>).
+The DCC schema presented here allows for multiple of all entries (in essence: array of <type>).
 
-This is because the DGC schema:
+This is because the DCC schema:
 1. is designed in such a way that if regulations require (or allow) more than one entry per type, then there is no fundamental schema structure change, and 
 1. that the current regulation-conform implementation of only one entry can just be considered as an array of one element.
 
-The proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) specifies in the Annex which fields shall be present for a given instance of a particular [certificate type](#cert_types). It must therefore be possible to create a QR payload (the DGC schema) with this information.
+The proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) specifies in the Annex which fields shall be present for a given instance of a particular [certificate type](#cert_types). It must therefore be possible to create a QR payload (the DCC schema) with this information.
 
 The current schema allows us to conform to EU regulation, which is the main criteria. It also allows for extension if / when needed (the Open-Closed Principle of "open for extension, closed for modification") - the 'O' in  [SOLID](https://en.wikipedia.org/wiki/SOLID). The absolute final say on what is valid for (i) the EU and (ii) a given member state can be applied in the business rules part of the processing.
 

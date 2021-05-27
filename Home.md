@@ -1,4 +1,4 @@
-Welcome to the Digital Green Certificate Schema WIKI!
+Welcome to the Digital Covid Certificate Schema WIKI!
 
 - [[Frequently Asked Questions|FAQ]]
 

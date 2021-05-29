@@ -146,7 +146,7 @@ This can be used to already add a new manufacturer / product to the list before 
 
 Given that it is intended to auto-generate the list once every 24 hours, the active flag will simply convert the `valid from` and `valid until` dates in the original EU JRC list to a boolean. It becomes a simple matter then for a user of the valueset to see if the entry is  active by looking at the active flag (active is true if at the date of generation the date lies between `valid from` and `valid until` dates). By generating an active flag we remove any local - even if temporary - errors that may be associated with timezone differences from the EU JRC list and since it is an operation that everyone would need to perform we may as well perform it once automatically at point of generation of the valueset as a service to all.
 
-#### How will valuesets be versioned? Globally vs on valueset level (-> valueSetDate = version?) vs  on entry level?
+### How will valuesets be versioned? Globally vs on valueset level (-> valueSetDate = version?) vs  on entry level?
 
 I already raised this one last week with the Semantic Sub-Group: my proposal for version was ISO8601 date-time to a resolution of 1 second at point of generation. However, ultimately the question of version management for valuesets is for the eHealthNetwork Semantic Sub-Group to decide. Discussion already active on this point. I will update as soon as I have a clear statement from them.
 

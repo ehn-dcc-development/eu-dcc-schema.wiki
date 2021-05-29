@@ -125,6 +125,36 @@ does state that the ISO8601 format shall be used. Thus whilst technically not le
 1. Even if it were not the case that ISO8601 was recommended, using "seconds since epoch" is not portable across platforms: in particular Windows and *nix (e.g. Linux, Unix) operating systems have a different epoch start time (see also e.g. [Convert between Windows and Unix epoch](https://www.powershelladmin.com/wiki/Convert_between_Windows_and_Unix_epoch_with_Python_and_Perl) ). Thus using "seconds since epoch" is poor from an interoperability perspective.
 1. The usual motivation for requesting "seconds since epoch" is ostensibly to "save space" (particularly with respect to generating a QR payload with only a limited number of bytes available). On closer inspection, it becomes rather debatable whether "seconds since epoch" offers any space saving. If you consider that the payload will be passed through some form of LZMA compression then any repeated (sub-)strings will be compressed into just one string occurence. For example, if the events all happened in the same year and in the same month, then the ISO8601 "YYYY-MM" field will occur once only in the compressed output. You can, of course, make similar arguments for at least parts of the "seconds since epoch" string, but at this point either format becomes very similar in terms of compression. You may save one character here or there - or maybe not, depending on the actual date / date-time involved and how often it repeats (or parts thereof) - by choosing one format over the other. This comes down to potentially one or two bytes (or not) depending on whichever representation you choose. This variance in byte length is insignificant (whichever format you choose) when you consider that the byte length of a person name field can easily vary by an order of magnitude greater than what you may (or may not) have saved in byte length by choosing either ISO8601 or "seconds since epoch". Thus the argument for *potentially* saving space in the QR payload by using "seconds since epoch" as opposed to ISO8601 is negligible (or even zero) <sup>[1](#footnote1)</sup> .
 
+
+## Valuesets
+
+### What's the function of the "active" flag in the valuesets and why don't you use it?
+
+The function of the active flag is to cater for `valid from` and `valid until` dates for a given manufacturer / product.
+
+The EU JRC currently does not provide `valid from` or `valid until dates at the moment but are planning to do so. Currently, the EU JRC list is just a current version snapshot and by definition anything in that list is valid and anything not in that list is not valid. Once the EU JRC start generating their lists with `valid from` and `valid until` then we will start setting this value depending on those dates. For now, if an item is in the EU JRC list then it is by definition considered valid and thus the active flag is set to `true`.
+
+#### valid until
+
+Over time and certainly to ensure forward-compatibility, items in the EU JRC list will no longer be removed but will be marked as no longer valid by specifying a `valid until` date. Once that date has been exceeded the item is no longer valid but will still remain present in the list to avoid breaking earlier versions of datasets that may have referenced the item. The item can still be referenced but is simply no longer valid.
+
+#### valid from
+
+This can be used to already add a new manufacturer / product to the list before it becomes officially valid at the `valid from` date.
+
+#### active flag
+
+Given that it is intended to auto-generate the list once every 24 hours, the active flag will simply convert the `valid from` and `valid until` dates in the original EU JRC list to a boolean. It becomes a simple matter then for a user of the valueset to see if the entry is  active by looking at the active flag (active is true if at the date of generation the date lies between `valid from` and `valid until` dates). By generating an active flag we remove any local - even if temporary - errors that may be associated with timezone differences from the EU JRC list and since it is an operation that everyone would need to perform we may as well perform it once automatically at point of generation of the valueset as a service to all.
+
+#### How will valuesets be versioned? Globally vs on valueset level (-> valueSetDate = version?) vs  on entry level?
+
+I already raised this one last week with the Semantic Sub-Group: my proposal for version was ISO8601 date-time to a resolution of 1 second at point of generation. However, ultimately the question of version management for valuesets is for the eHealthNetwork Semantic Sub-Group to decide. Discussion already active on this point. I will update as soon as I have a clear statement from them.
+
+### Will there be one official API Endpoint to get updated valueset data?
+
+Yes, absolutely. This will most likely be the DCCG central gateway and I have already discussed this with T-Systems. I am currently providing the valuesets here in this github repo as a courtesy so at least you have something to work from. This github repo is not really the place to store such valuesets for a production system. 
+
+
 **Footnotes**
 
 <a id="footnote1">1</a>. Although for ease of illustration I refer to LZMA compression of the original JSON source, the argument is transitively applicable to any stage of processing at which LZMA compression of the input data takes place, whether that input data is e.g. raw JSON or serialized CBOR etc. The achievable compression ratio for LZMA compression is, as ever, a function of the input data.

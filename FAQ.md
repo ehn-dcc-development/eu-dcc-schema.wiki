@@ -132,7 +132,7 @@ does state that the ISO8601 format shall be used. Thus whilst technically not le
 
 The function of the active flag is to cater for `valid from` and `valid until` dates for a given manufacturer / product.
 
-The EU JRC currently does not provide `valid from` or `valid until dates at the moment but are planning to do so. Currently, the EU JRC list is just a current version snapshot and by definition anything in that list is valid and anything not in that list is not valid. Once the EU JRC start generating their lists with `valid from` and `valid until` then we will start setting this value depending on those dates. For now, if an item is in the EU JRC list then it is by definition considered valid and thus the active flag is set to `true`.
+The EU JRC currently does not provide `valid from` or `valid until` dates at the moment but are planning to do so. Currently, the EU JRC list is just a current version snapshot and by definition anything in that list is valid and anything not in that list is not valid. Once the EU JRC start generating their lists with `valid from` and `valid until` then we will start setting this value depending on those dates. For now, if an item is in the EU JRC list then it is by definition considered valid and thus the active flag is set to `true`.
 
 #### valid until
 

@@ -96,7 +96,13 @@ For ease of reference, the following is taken directly from Annex 2 in the
 
 `ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/:`
 
-Note that '#' is removed from the valid charset since it shall occur only as a separator for the Luhn-Mod-N checksum.
+#### Use of separator markers in a UVCI
+
+* `:` - is the field separator (HL7: `|`)
+* `/` - separates components within a field (HL7: `^`)
+* `#` - separate the Luhn-Mod-N checksum from the actual message 
+
+Note that '#' is removed from the valid charset since it shall occur only as a separator for the Luhn-Mod-N checksum and is not part of the actual message.
 
 ### Prefix
 

@@ -10,11 +10,15 @@ As per the [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=
 
 ## What do the typical processing stages look like for:
 
+### Up-Front: Postel's Law
+
+A phrasing of Postel's law I have found useful is: "Tolerant with what you accept, strict in what you generate"
+
 ### Issuance of QR
-[[/images/dgc_qr_generate.png|QR Generation]]
+[[/images/dcc_postels_law_issuance.png|Postel's Law Issuance]]
 
 ### Verification of QR
-[[/images/dgc_qr_verify.png|QR Verification]]
+[[/images/dcc_postels_law_verification.png|Postel's Law Verification]]
 
 In both these cases there is a stage of processing in software in which business rules are applied. Examples of actions that may be present in business rules:
 

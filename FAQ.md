@@ -164,6 +164,21 @@ I already raised this one last week with the Semantic Sub-Group: my proposal for
 
 Yes, absolutely. This will most likely be the DCCG central gateway and I have already discussed this with T-Systems. I am currently providing the valuesets here in this github repo as a courtesy so at least you have something to work from. This github repo is not really the place to store such valuesets for a production system. 
 
+## Schema Location
+"I get a 404 when trying to download the Schema from the URI."
+
+The JSON schema specifies a URI not a URL:
+http://json-schema.org/draft/2020-12/json-schema-core.html#rfc.section.8.2.1
+
+> Note that this URI is an identifier and not necessarily a network locator. In the case of a network-addressable URL, a schema need not be downloadable from its canonical URI.
+
+
+* A URI does not need to resolve to a physical resource, it is a logical address.
+* A URL shall resolve to a physical resource, you should be able to access whatever is at that endpoint.
+* JSON Schema (just like e.g. XSD etc) specifies a URI, not a URL
+* That said, we do try to make these available under id.uvci.eu so people can develop / test against them without (necessarily) having to download them, but this not mandated by the JSON Schema.
+
+========
 
 **Footnotes**
 

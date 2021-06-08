@@ -178,6 +178,21 @@ http://json-schema.org/draft/2020-12/json-schema-core.html#rfc.section.8.2.1
 * JSON Schema (just like e.g. XSD etc) specifies a URI, not a URL
 * That said, we do try to make these available under id.uvci.eu so people can develop / test against them without (necessarily) having to download them, but this not mandated by the JSON Schema.
 
+
+## CBOR Encoding
+
+Concise Binary Object Representation (CBOR), specified in [RFC7049](https://tools.ietf.org/html/rfc7049), defines a number of major data types. The following types are REQUIRED to be used by parties creating electronic health certificates payloads:
+
+- Integers are encoded as CBOR major type 0, an unsigned integer.
+- Strings are encoded as CBOR major type 3, a text string.
+- Arrays are encoded as CBOR major type 4, an array of data items.
+- Objects are encoded as CBOR major type 5, a map of pairs of data items.
+
+Timestamps (defined by JSON type `string` and format `date-time`) MUST be encoded as CBOR major type 3, a text string, formatted per [RFC 3339, section 5.6](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6), and SHOULD be tagged 0 as specified by [RFC 8949, section 3.4.1](https://datatracker.ietf.org/doc/html/rfc8949#section-3.4.1).
+
+Validators MUST be able to read both tagged and untagged data.
+
+
 ========
 
 **Footnotes**

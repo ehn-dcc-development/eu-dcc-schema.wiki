@@ -193,6 +193,14 @@ Timestamps (defined by JSON type `string` and format `date-time`) MUST be encode
 Validators MUST be able to read both tagged and untagged data.
 
 
+## Name Transliteration and Truncation
+
+Note that the DCC supports the ICAO transliterated form of a person's name according to the ICAO 9303 standard. The person name fields `fnt` and `gnt` - so those ending in 't' - are for the transliterated form of the native UTF-8 form of the name given in the corresponding fields `fn` and `gn`. The name may also need to be truncated according to ICAO 9303. [Part 3](https://www.icao.int/publications/Documents/9303_p3_cons_en.pdf) (pg 19) states:
+
+> Examples of truncation of names are contained in the form factor specific Parts 4 to 7 of Doc 9303.
+
+and e.g. [Part 4](https://www.icao.int/publications/Documents/9303_p4_cons_en.pdf) describes the Visual Inspection Zone (VIZ) data elements in 4.1.1.1 and specifically name truncation for the Machine Readable Zone (MRZ) in section 4.2.2.1
+
 ========
 
 **Footnotes**

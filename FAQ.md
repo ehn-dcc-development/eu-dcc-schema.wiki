@@ -236,6 +236,16 @@ Note that the DCC supports the ICAO transliterated form of a person's name accor
 
 and e.g. [Part 4](https://www.icao.int/publications/Documents/9303_p4_cons_en.pdf) describes the Visual Inspection Zone (VIZ) data elements in 4.1.1.1 and specifically name truncation for the Machine Readable Zone (MRZ) in section 4.2.2.1
 
+## Country Code and Issuer
+
+* v / co - country of vaccination, in general ISO-3166 alpha-2 (with a couple of allowed exceptions)
+* v / is - issuer - free text field, typically would be a member state Ministry of Health (or equivalent), but no constraints as such - is a free text field
+
+* Country for issuer e.g. *Ministry of Health, Cyprus* as opposed to, say, *Ministry of Health, Italy*. This could be placed (maybe using ISO-3611-1 alpha-2 country code) directly in the "v / is" fre-text  field but of course this is still free-form as it is "simply" a string of free text.
+
+Note that country issuing the certificate is already known in the CWT (signer), so this is another option - and a guaranteed one, too. 
+Thus there is no need for an additional (duplicate) field in the DCC Schema to carry the information of Country of Issuer.
+
 ========
 
 **Footnotes**

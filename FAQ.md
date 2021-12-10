@@ -95,6 +95,15 @@ For _verifying_ the certificate id: the complete certificate id field is simply 
 > (authority) is expected to manage its segment of the namespace well by never
 > recycling or re-issuing identifiers.
 
+## Why does the DCC Schema not contain my gender, titles, suffixes, race?
+
+The DCC Schema design process followed the principles of [Privacy By Design](https://www.esat.kuleuven.be/cosic/publications/article-1542.pdf). When the concept of data minimisation was applied to the identity section of the DCC the following datums were considered and rejected as the resulting cost to privacy is not proportional any perceived systemic benefits.
+
+* Gender
+* Titles (including common, professional, formal, academic)
+* Suffixes
+* Race
+
 ## Why does the DCC Schema not conform precisely to the EU legislation in manner "X"?
 
 The DCC Schema supports conformity to the proposed [EU legislation](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0130) and is intended to be a vehicle for serialization and de-serialization according to several differing Member State requirements.  For example, one Member State wishes to generate one QR code per [certificate type](#cert_types) and another may wish to generate a QR code combining two or three types of certificate. Both of these scenarios are supported by the DCC Schema. The business rules for that Member State, however, determine precisely which data the DCC schema will be populated with at the time of generation.
